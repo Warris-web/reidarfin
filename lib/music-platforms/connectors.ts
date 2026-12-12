@@ -56,7 +56,7 @@ export async function searchSpotifyTracks(query: string): Promise<CatalogueItem[
   const url = new URL('https://api.spotify.com/v1/search');
   url.searchParams.set('q', query);
   url.searchParams.set('type', 'track');
-  url.searchParams.set('limit', '12');
+  url.searchParams.set('limit', '10');
   const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
   if (!response.ok) throw new Error(`Spotify catalogue search failed (${response.status}).`);
   const data = await response.json() as { tracks?: { items?: Array<{ id: string; name: string; artists?: Array<{ name: string }>; album?: { name?: string; release_date?: string; images?: Array<{ url: string }> }; external_ids?: { isrc?: string }; external_urls?: { spotify?: string } }> } };
@@ -73,7 +73,7 @@ export async function searchAppleMusicTracks(query: string, storefront = 'ng'): 
   const url = new URL(`https://api.music.apple.com/v1/catalog/${encodeURIComponent(storefront)}/search`);
   url.searchParams.set('term', query);
   url.searchParams.set('types', 'songs');
-  url.searchParams.set('limit', '12');
+  url.searchParams.set('limit', '10');
   const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
   if (!response.ok) throw new Error(`Apple Music catalogue search failed (${response.status}). Check the developer token, key and storefront (${storefront.toUpperCase()}).`);
   const data = await response.json() as { results?: { songs?: { data?: Array<{ id: string; attributes?: { name?: string; artistName?: string; albumName?: string; releaseDate?: string; isrc?: string; artwork?: { url?: string }; url?: string } }> } } };
